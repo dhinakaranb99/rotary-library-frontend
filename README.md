@@ -1,59 +1,25 @@
-# LibraryFrontend
+# Rotary Club Library Portal - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+A premium, fully responsive Single Page Application (SPA) developed using modern **Angular** architecture. This application provides a modern, intuitive user interface for managing library operations, built specifically for the Rotary Club.
 
-## Development server
+## ✨ Key Features
+* **Premium Split Login UI:** A beautifully designed modern layout displaying inspiring quotes from Indian leaders on desktop screens, adapting fluidly to single-column stacking on mobile.
+* **Responsive Layouts:** Built with native CSS Flexbox, ensuring navigation links, header actions, and dense tables are entirely scroll-safe across mobile, tablet, and desktop screens.
+* **Role-Based Views:** Dynamic visibility features matching administrative levels (`Admin`, `Librarian`) to toggle restricted panels like User Administration (RBAC).
+* **Interactive Controls:** Toggleable password fields with interactive visibility indicators, error/success response banners, and inline table modifications.
 
-To start a local development server, run:
+## 🛠️ Tech Stack
+* **Framework:** Angular v17+
+* **Language:** TypeScript
+* **Styling:** Modular Inline CSS (Flexbox / Responsive Design)
 
-```bash
-ng serve
-```
+## 🚀 Getting Started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Prerequisites
+* Node.js (v18 or higher recommended)
+* Angular CLI (`npm install -g @angular/cli`)
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Installation & Local Run
+1. Install project dependencies:
+   ```bash
+   npm install
