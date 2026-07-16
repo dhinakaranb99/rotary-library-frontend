@@ -1,0 +1,64 @@
+<div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-top: 20px;">
+  <h2 style="color: #2c3e50; margin-top: 0; border-bottom: 2px solid #3498db; padding-bottom: 10px;">Book Asset Inventory Setup</h2>
+  
+  <!-- Add Book Form (3 Input Fields) -->
+  <div style="background: #eef2f7; padding: 20px; border-radius: 6px; border: 1px solid #dbe1e8; margin-bottom: 30px;">
+    <h3 style="margin-top: 0; color: #2980b9;">Register New Asset</h3>
+    <form (ngSubmit)="addBookSubmit()" style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+      <input [(ngModel)]="newBook.title" name="title" type="text" placeholder="Book Title" required style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; flex: 1; min-width: 150px;">
+      <input [(ngModel)]="newBook.author" name="author" type="text" placeholder="Author" required style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; flex: 1; min-width: 150px;">
+      <input [(ngModel)]="newBook.isbn" name="isbn" type="text" placeholder="ISBN Code" required style="padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; flex: 1; min-width: 150px;">
+      <button type="submit" style="background: #3498db; color: white; border: none; padding: 9px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">Save Asset</button>
+    </form>
+  </div>
+
+  <h3 style="color: #2c3e50;">Active Inventory Records</h3>
+  
+  <!-- 🛡️ RESPONSIVE WRAPPER OPENED CORRECTLY HERE -->
+  <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px;">
+    <table style="width: 100%; min-width: 600px; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="background: #ecf0f1; color: #2c3e50;">
+          <th style="padding: 12px; border: 1px solid #bdc3c7;">ID</th>
+          <th style="padding: 12px; border: 1px solid #bdc3c7;">Title</th>
+          <th style="padding: 12px; border: 1px solid #bdc3c7;">Author</th>
+          <th style="padding: 12px; border: 1px solid #bdc3c7;">Availability Status (4th Field)</th>
+          <th style="padding: 12px; border: 1px solid #bdc3c7; text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let book of booksList" style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 12px; border: 1px solid #e2e8f0;">{{ book.id }}</td>
+          
+          <!-- Editable Title Field -->
+          <td style="padding: 12px; border: 1px solid #e2e8f0;">
+            <input *ngIf="book.isEditing" [(ngModel)]="book.title" name="editBookTitle_{{book.id}}" style="padding: 4px; width: 90%;">
+            <span *ngIf="!book.isEditing" style="font-weight: 500;">{{ book.title }}</span>
+          </td>
+          
+          <!-- Editable Author Field -->
+          <td style="padding: 12px; border: 1px solid #e2e8f0;">
+            <input *ngIf="book.isEditing" [(ngModel)]="book.author" name="editBookAuthor_{{book.id}}" style="padding: 4px; width: 90%;">
+            <span *ngIf="!book.isEditing">{{ book.author }}</span>
+          </td>
+          
+          <!-- 4th Field Status -->
+          <td style="padding: 12px; border: 1px solid #e2e8f0;">
+            <span [style.background]="book.isAvailable ? '#dcfce7' : '#fee2e2'" [style.color]="book.isAvailable ? '#16a34a' : '#dc2626'" style="padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold;">
+              {{ book.isAvailable ? 'In Stock' : 'Checked Out' }}
+            </span>
+          </td>
+          
+          <!-- Action Control Buttons -->
+          <td style="padding: 12px; border: 1px solid #e2e8f0; text-align: center; gap: 8px; display: flex; justify-content: center;">
+            <button type="button" *ngIf="!book.isEditing" (click)="book.isEditing = true" style="background: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Edit</button>
+            <button type="button" *ngIf="book.isEditing" (click)="updateBookSubmit(book)" style="background: #2ecc71; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Save</button>
+            <button type="button" (click)="deleteBookClick(book.id)" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 🛡️ RESPONSIVE WRAPPER CLOSED SAFELY HERE -->
+
+</div>
